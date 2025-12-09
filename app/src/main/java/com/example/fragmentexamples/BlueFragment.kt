@@ -7,7 +7,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
+import android.widget.Button
 import android.widget.ListView
+import androidx.navigation.fragment.findNavController
 
 class BlueFragment : Fragment() {
 
@@ -33,10 +35,17 @@ class BlueFragment : Fragment() {
                 p2: Int,
                 p3: Long
             ) {
-                if (activity is MainActivity)
-                    (activity as MainActivity).updateContentFragment(items[p2])
-            }
+//                if (activity is MainActivity)
+//                    (activity as MainActivity).updateContentFragment(items[p2])
 
+                val bundle = Bundle()
+                bundle.putString("selected_item", items[p2])
+                findNavController().navigate(R.id.action_blueFragment_to_redFragment, bundle)
+            }
+        }
+
+        view.findViewById<Button>(R.id.button_open).setOnClickListener {
+            findNavController().navigate(R.id.action_blueFragment_to_greenFragment)
         }
     }
 }

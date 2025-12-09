@@ -41,7 +41,9 @@ class RedFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         textContent = view.findViewById<TextView>(R.id.text_content)
-        textContent.text = "$param1 $param2"
+        // textContent.text = "$param1 $param2"
+
+        textContent.text = arguments?.getString("selected_item")
     }
 
     fun updateContent(s: String) {
